@@ -3,8 +3,6 @@ TPC-C Flask Web Application
 NeonDB TPC-C Web Application
 """
 
-from tests.acid_tests import ACIDTests
-from database.neon_connector import db_connector, insert_test_data
 from services.payment_service import PaymentService
 from services.order_service import OrderService
 from services.inventory_service import InventoryService
@@ -602,11 +600,12 @@ def api_test_acid(test_type: str):
     """Execute ACID compliance tests"""
     try:
 
-        # Ensure test data exists
-        insert_test_data(db_connector)
+        from tests.acid_tests import ACIDTests
 
         # Initialize ACID tests
+        from tests.acid_tests import ACIDTests
         acid_tests = ACIDTests(db_connector)
+        logger.info(f"✅ ACID tests initialized for {acid_tests.provider_name}")
 
         if test_type == "atomicity":
             result = acid_tests.test_atomicity()
